@@ -6,16 +6,20 @@ Determine which problems are reproducible today, which have already been solved,
 
 ## Candidates
 
-See the links in `../PROJECT_CONTEXT.md`: Concord MCP, MCP Agent Mail, Cross-Agent MCP, Open Agent Bridge, MCP Agents, and adjacent orchestration systems.
+See the canonical repositories in the [project context](../PROJECT_CONTEXT.md#4-pesquisa-de-concorrentes--ponto-de-partida). Record the exact repository and implementation for names shared by multiple projects.
 
 ## Evidence matrix
 
-For each competitor, record source URL, retrieval date, release/commit, environment, license, feature status, source type (documentation/issue/experiment), and reproduction results. Use `supported`, `partial`, `not found`, or `unverified`; absence of evidence is not evidence of absence. Separate historical reports from current behavior.
+For each competitor, prefer primary sources and record source URL, retrieval date, pinned release or commit, environment, license and evidence type. Distinguish maintainer claims, source inspection, historical reports and measured behavior. Use `supported`, `partial`, `not found`, or `unverified` and explain the evidence behind each label. Missing evidence leaves a capability unverified unless the search and its limits justify `not found`.
 
 Evaluate installation and uninstall, Windows support, official Claude/Codex integration, idle-session delivery, persistence, duplicate handling, concurrency, Git isolation, task verification, security, token overhead and observability.
 
 ## Experiment protocol
 
-Use a disposable repository and non-sensitive fixtures. Record exact client/server versions, commands, expected and actual results, logs with secrets removed, and whether the experiment is reproducible. Compare only equivalent conditions. Do not modify production projects for research.
+The detailed protocol is pending review and approval in [#6](https://github.com/iagokoch/AgentMesh/issues/6). Keep the matrix, proposed procedure, execution records and reviewed findings distinct.
+
+For authorized experiments, use isolated disposable repositories and synthetic fixtures. Pin client, server and protocol revisions. Record commands, test inputs, baseline, repetitions, observation windows and expected and actual results. Compare equivalent conditions and report Windows and WSL separately.
+
+Distinguish acceptance, persistence, delivery, display, processing and verified effects. Use an independent reviewer or check to confirm artifacts and outcomes. Preserve sanitized evidence, negative and inconclusive results, limitations and any missing instrumentation. Report tokens only where official measurements are available.
 
 No experiments have been performed or validated yet.
