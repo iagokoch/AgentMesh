@@ -17,7 +17,7 @@ Criar uma plataforma local-first, extensível e independente de provedor para co
 - Divisão de responsabilidades aceita: Iago aprova decisões; ChatGPT pesquisa e planeja; Codex analisa, implementa e testa; Claude pode revisar.
 - Autorização explícita para criar o repositório e publicar os arquivos iniciais de documentação; não equivale à autorização irrestrita para futuros commits ou merges.
 
-- Proteção da `main` aprovada em 2026-12-16 por Iago: exigir pull request, com zero aprovações obrigatórias inicialmente, bloquear force push e exclusão e adiar checks obrigatórios de CI. Preservar o acesso administrativo do responsável e manter o merge automático desativado. A aprovação descreve a configuração desejada no GitHub.
+- Proteção da `main` aprovada em 2026-12-16 por Iago: exigir pull request, com zero aprovações obrigatórias inicialmente, bloquear force push e exclusão e adiar checks obrigatórios de CI. Preservar o acesso administrativo do responsável e manter o merge automático desativado. A regra [Protect main](https://github.com/iagokoch/AgentMesh/rules/29706170) está ativa e se aplica exclusivamente à `main`.
 
 ## 3. Hipóteses e propostas a validar (não aprovadas ainda)
 
@@ -63,6 +63,14 @@ Metas de benchmark anteriormente sugeridas (não validadas): 100 agentes simulad
 - Evitar segredos, tokens, informações pessoais e logs privados no repositório.
 - Manter registro de decisões com estado (proposta / aprovada / rejeitada / substituída), evidências, data e responsável. Atualizar o contexto ao finalizar etapas relevantes.
 
+### Governança do GitHub verificada em 2026-12-16
+
+- [Labels](https://github.com/iagokoch/AgentMesh/labels): mantidas as labels padrão e adicionadas `research`, `experiment`, `decision`, `governance`, `security`, `technical-debt` e `performance`.
+- Milestones sem data de vencimento: [Discovery](https://github.com/iagokoch/AgentMesh/milestone/1) exige matriz de concorrentes, experimentos documentados e priorização aprovada. [Requirements & Design](https://github.com/iagokoch/AgentMesh/milestone/2) exige escopo e critérios de aceite aprovados, modelo de ameaças, ADRs e contratos com verificação planejada.
+- [Project AgentMesh](https://github.com/users/iagokoch/projects/1/views/1): privado e vinculado ao repositório. O quadro usa Backlog, Ready, In progress, In review e Done, com Priority (P0–P3), Effort (XS, S, M, L, XL) e o campo nativo Milestone.
+- Fluxo aprovado: `main` como única branch permanente, branches curtas ligadas a issues quando aplicável e squash merge manual como padrão de trabalho. O GitHub mantém os métodos merge commit, squash e rebase disponíveis. Merge automático desativado e exclusão automática da branch de origem após merge ativada.
+- [Segurança](https://github.com/iagokoch/AgentMesh/settings/security_analysis): Secret scanning, Push protection, Dependency graph e Dependabot alerts habilitados. Atualizações automáticas do Dependabot e análise CodeQL seguem desativadas.
+
 ## 7. Estrutura documental candidata
 
 - `README.md`: apresentação, status real, instalação quando existir.
@@ -80,3 +88,5 @@ Metas de benchmark anteriormente sugeridas (não validadas): 100 agentes simulad
 - 2026-12-16: Iago autorizou criação do repositório e arquivos iniciais e aceitou a divisão de responsabilidades. Estrutura inicial preparada localmente; publicação pendente por limitação de acesso. Próxima etapa: análise de concorrentes, não implementação.
 
 - 2026-12-16: confirmados a criação do repositório público e o commit inicial na `main`. Iago aprovou a configuração de proteção da `main` e autorizou branch dedicada, commit, push e PR em rascunho para esta atualização do contexto. O merge depende de autorização específica.
+
+- 2026-12-16: proteção da `main` ativada e verificada no GitHub. Labels, milestones, Project, configurações de merge e controles de segurança registrados neste contexto.
