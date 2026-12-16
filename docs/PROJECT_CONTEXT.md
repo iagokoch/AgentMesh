@@ -10,12 +10,14 @@ Criar uma plataforma local-first, extensível e independente de provedor para co
 
 - Nome: AgentMesh.
 - Planejamento em conjunto com ChatGPT e Codex, mantendo um registro compartilhado da evolução.
-- Repositório pretendido: `iagokoch/agentmesh`. Em 2026-12-16, consulta ao GitHub retornou 404; criação não executada pela integração disponível. Em seguida, Iago autorizou a criação e publicação dos arquivos iniciais; não foi possível criar o repositório nesta sessão (operação indisponível e CLI não autenticado).
+- Repositório público: [iagokoch/AgentMesh](https://github.com/iagokoch/AgentMesh). A documentação inicial foi publicada na `main` no commit [`203c0db`](https://github.com/iagokoch/AgentMesh/commit/203c0db21900facc4adebd0ea70f996b214a7da5). Iago confirmou a manutenção da visibilidade pública.
 - Objetivo de diferenciação dos concorrentes e de atratividade profissional.
 
 - Organização profissional, com documentação versionada no GitHub e contexto atualizado nas fontes do projeto ChatGPT.
 - Divisão de responsabilidades aceita: Iago aprova decisões; ChatGPT pesquisa e planeja; Codex analisa, implementa e testa; Claude pode revisar.
 - Autorização explícita para criar o repositório e publicar os arquivos iniciais de documentação; não equivale à autorização irrestrita para futuros commits ou merges.
+
+- Proteção da `main` aprovada em 2026-12-16 por Iago: exigir pull request, com zero aprovações obrigatórias inicialmente, bloquear force push e exclusão e adiar checks obrigatórios de CI. Preservar o acesso administrativo do responsável e manter o merge automático desativado. A aprovação descreve a configuração desejada no GitHub.
 
 ## 3. Hipóteses e propostas a validar (não aprovadas ainda)
 
@@ -25,7 +27,7 @@ Criar uma plataforma local-first, extensível e independente de provedor para co
 - Arquitetura candidata: monólito modular com adaptadores por cliente, persistência de mensagens, confirmação de recebimento, idempotência, retries, dead-letter e Transactional Outbox quando justificado. Redis e RabbitMQ somente mediante necessidade demonstrada.
 - Diferenciais candidatos: recuperação de sessões/tarefas, isolamento com Git worktrees, reservas de arquivos, controle de loops, contexto incremental, validação independente de evidências, RBAC, auditoria e observabilidade. Dashboard Mission Control em etapa posterior.
 - MCP não garante por si só que uma sessão ociosa acorde; validar capacidade de cada cliente com interfaces oficiais e adaptadores. Não prometer execução automática sem demonstração.
-- Modelo de licenciamento, visibilidade do repositório, limites de autonomia, suporte a plataformas e versão de Java ainda a aprovar.
+- Modelo de licenciamento, limites de autonomia, suporte a plataformas e versão de Java ainda a aprovar.
 
 ## 4. Pesquisa de concorrentes — ponto de partida
 
@@ -42,7 +44,7 @@ Hipóteses de problemas a investigar: entrega de mensagens a sessões ociosas, c
 
 ## 5. Próximo passo — Gap Analysis
 
-1. Confirmar acesso ao repositório e inicializar apenas documentação, mediante autorização.
+1. Acesso ao repositório e publicação da documentação inicial confirmados em 2026-12-16.
 2. Definir matriz de concorrentes (versão/commit, licença, instalação, clientes, transporte, mensagens, recuperação, segurança, Git, verificação, observabilidade, limitações e evidências).
 3. Executar experimentos controlados em repositório descartável: Claude↔Codex, sessão ociosa, concorrência, duplicatas, interrupções, instalação e conflitos de arquivos. Registrar procedimentos, ambiente, resultados e fontes.
 4. Priorizar dores por impacto, evidência, esforço e valor técnico; definir escopo e critérios de aceite com Iago.
@@ -69,10 +71,12 @@ Metas de benchmark anteriormente sugeridas (não validadas): 100 agentes simulad
 - `docs/research/`: gap analysis e experimentos.
 - `docs/requirements/`: requisitos e critérios de aceite.
 - `docs/adr/`: decisões arquiteturais.
-- `docs/roadmap.md`: planejamento e estado das etapas.
+- `docs/ROADMAP.md`: planejamento e estado das etapas.
 
 ## 8. Histórico
 
 - 2026-12-16: discutida viabilidade de comunicação via MCP, soluções existentes e oportunidades de diferenciação. Nome AgentMesh adotado pelo usuário; projeto ChatGPT criado e conversa transferida. Repositório solicitado, mas ainda não criado pela integração. Nenhuma arquitetura ou implementação aprovada.
 
 - 2026-12-16: Iago autorizou criação do repositório e arquivos iniciais e aceitou a divisão de responsabilidades. Estrutura inicial preparada localmente; publicação pendente por limitação de acesso. Próxima etapa: análise de concorrentes, não implementação.
+
+- 2026-12-16: confirmados a criação do repositório público e o commit inicial na `main`. Iago aprovou a configuração de proteção da `main` e autorizou branch dedicada, commit, push e PR em rascunho para esta atualização do contexto. O merge depende de autorização específica.
