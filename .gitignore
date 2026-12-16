@@ -1,0 +1,21 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Java build artifacts
+/target/
+**/target/
+.gradle/
+**/build/
+*.class
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+# Logs and local runtime
+*.log
+.agentmesh-local/
