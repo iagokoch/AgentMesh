@@ -8,6 +8,8 @@ AgentMesh is a proposed local-first, provider-independent coordination platform 
 
 **Discovery and planning.** No runnable implementation, supported-client guarantee, benchmark result, or release is available yet.
 
+AgentMesh aims to solve practical engineering problems, develop a professional product, build a Java Backend portfolio, support hands-on learning and prepare for community contributions.
+
 ## Problem
 
 Multi-agent development requires more than exchanging messages: agents must coordinate concurrent work, recover after interruptions, preserve context, and provide verifiable evidence of task completion.
@@ -31,7 +33,17 @@ These are candidate capabilities, not implemented features. Java and Spring Boot
 - [Architecture decisions](docs/adr/README.md)
 - [Agent collaboration rules](AGENTS.md)
 - [Contributing](CONTRIBUTING.md)
+- [Project foundation devlog](docs/devlog/2026-12-16-project-foundation.md)
+- [Learning: project governance and Git](docs/learning/001-project-governance-and-git.md)
+
+## Contributions
+
+See [the contribution guide](CONTRIBUTING.md) for Discovery scope, forks, review and evidence expectations.
 
 ## License
 
-Pending owner approval. No open-source license has been granted yet.
+AgentMesh is licensed under the Apache License, Version 2.0 (Apache-2.0). See the [LICENSE](LICENSE) file for details.
+
+Copyright 2026 Iago Koch.
+
+See the [governance decision](docs/PROJECT_CONTEXT.md#gov-001--apache-license-20) for scope and attribution.
