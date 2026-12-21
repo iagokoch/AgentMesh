@@ -2,7 +2,7 @@
 
 **Reliable coordination for heterogeneous AI coding agents.**
 
-AgentMesh is a proposed local-first, provider-independent coordination platform for AI coding agents, initially targeting Claude Code and Codex through the Model Context Protocol (MCP).
+AgentMesh aims to become a complete local-first development and coordination platform for AI coding agents, serving individual developers, teams and enterprises. The chosen product direction starts with a CLI and MCP server for Claude Code and Codex, without requiring an AgentMesh account initially.
 
 ## Status
 
@@ -14,18 +14,21 @@ AgentMesh aims to solve practical engineering problems, develop a professional p
 
 Multi-agent development requires more than exchanging messages: agents must coordinate concurrent work, recover after interruptions, preserve context, and provide verifiable evidence of task completion.
 
-## Proposed direction
+## Product direction
 
-- Durable messaging and task coordination.
-- Explicit delivery semantics and recovery after interruptions.
-- Git workspace isolation and conflict prevention.
-- Independent verification, auditability, and human approval boundaries.
-- Local-first operation using supported client interfaces, without requiring additional model API usage for the initial workflow where feasible.
+- Reliability, software quality, privacy and security, with customization, ease of use and extensibility.
+- Durable communication, basic shared memory and recovery after interruptions.
+- Configurable agents, autonomy, permissions and workflows, within supported integration boundaries.
+- Configurable Git and worktree operations; human-controlled merge and conflict resolution in the desired first version.
+- Execution evidence and configurable checks from the start, with more advanced Quality Gates later.
 
-These are candidate capabilities, not implemented features. Java and Spring Boot are the leading technology candidates; the final architecture depends on research and approved requirements.
+These are owner-chosen product directions, not implemented features or approved technical requirements. The desired initial scope remains subject to validation. Existing subscriptions, authentication and MCP support do not establish that every desired operation is available through official interfaces. Future options include AI APIs, local models and combinations, subject to separate investigation.
+
+See the [product documentation (Portuguese)](docs/product/README.md) for direction records, desired priorities and validation questions. Java and Spring Boot remain technology candidates; architecture and implementation require separate approval. Paid features and a possible SaaS may be evaluated later; no hosted offering is available or committed.
 
 ## Documentation
 
+- [Product vision and directions (Portuguese)](docs/product/README.md)
 - [Project context (Portuguese)](docs/PROJECT_CONTEXT.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Competitor research](docs/research/README.md)

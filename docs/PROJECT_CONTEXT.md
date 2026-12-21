@@ -1,10 +1,12 @@
 # AgentMesh — contexto compartilhado do projeto
 
-Atualizado em: 2026-12-16 | Responsável: Iago Koch | Estado: descoberta e planejamento, sem implementação.
+Atualizado em: 2026-12-21 | Responsável: Iago Koch | Estado: Discovery, sem implementação.
 
 ## 1. Objetivo
 
-Criar uma plataforma local-first, extensível e independente de provedor para comunicação e coordenação confiável entre agentes de desenvolvimento de software, começando por Claude Code e Codex via MCP. O projeto busca resolver problemas reais de engenharia, desenvolver um produto profissional, construir um portfólio Java Backend, ampliar a autonomia técnica de Iago e preparar contribuições externas de forma gradual. O fluxo inicial deve buscar evitar APIs de modelos pagas adicionalmente e respeitar os clientes oficiais e seus limites de assinatura.
+Evoluir para uma plataforma completa local-first de desenvolvimento e coordenação multiagente, destinada a desenvolvedores individuais, equipes e empresas, começando por CLI e servidor MCP para Claude Code e Codex. O projeto busca resolver problemas reais de engenharia, desenvolver um produto profissional, construir um portfólio Java Backend, ampliar a autonomia técnica de Iago e preparar contribuições externas de forma gradual. O fluxo inicial deve buscar evitar APIs de modelos pagas adicionalmente e respeitar os clientes oficiais e seus limites de assinatura. Isso não demonstra que assinaturas ou MCP permitem todas as operações desejadas.
+
+A [documentação de produto](product/README.md) concentra visão, público, diferenciais, direções do PO, prioridades e riscos. O registro de 2026-12-21 deriva das direções explicitadas por Iago; não constitui aprovação de requisitos técnicos ou arquitetura. O GitHub continua como fonte oficial compartilhada.
 
 ## 2. Decisões confirmadas pelo responsável
 
@@ -23,13 +25,14 @@ Criar uma plataforma local-first, extensível e independente de provedor para co
 
 ## 3. Hipóteses e propostas a validar (não aprovadas ainda)
 
-- Posicionamento: infraestrutura confiável para equipes de agentes, além de troca de mensagens.
-- Plataforma local-first; primeira integração Claude Code e Codex; Windows como ambiente importante; extensibilidade para outros clientes e A2A posteriormente.
+- As [direções de produto escolhidas](product/decisions.md) incluem CLI/MCP, local-first, ausência de conta obrigatória inicial, autonomia e workflows configuráveis, permissões sem autoelevação, Git configurável e evidências básicas de conclusão. Não constituem aprovação de arquitetura ou requisitos técnicos.
+- Confiabilidade, qualidade, privacidade, segurança, liberdade, personalização, facilidade e extensibilidade são diferenciais pretendidos, não superioridade competitiva demonstrada. O [escopo inicial desejado](product/priorities.md) continua sujeito à validação.
+- Windows como ambiente importante; extensibilidade para outros clientes e A2A posteriormente permanecem propostas técnicas a avaliar.
 - Stack candidata: Java 21, Spring Boot, Spring AI ou MCP Java SDK, PostgreSQL, Flyway, Spring Security, Docker Compose, JUnit, Mockito, Testcontainers e GitHub Actions.
 - Arquitetura candidata: monólito modular com adaptadores por cliente, persistência de mensagens, confirmação de recebimento, idempotência, retries, dead-letter e Transactional Outbox quando justificado. Redis e RabbitMQ somente mediante necessidade demonstrada.
 - Diferenciais candidatos: recuperação de sessões/tarefas, isolamento com Git worktrees, reservas de arquivos, controle de loops, contexto incremental, validação independente de evidências, RBAC, auditoria e observabilidade. Dashboard Mission Control em etapa posterior.
 - MCP não garante por si só que uma sessão ociosa acorde; validar capacidade de cada cliente com interfaces oficiais e adaptadores. Não prometer execução automática sem demonstração.
-- Limites de autonomia, suporte a plataformas e versão de Java ainda a aprovar.
+- Semântica e aplicação efetiva dos limites de autonomia, suporte a plataformas e versão de Java ainda a aprovar. Configurações seguras por padrão, perfis e avisos ao desativar proteções são recomendações de design a avaliar.
 
 ## 4. Pesquisa de concorrentes — ponto de partida
 
@@ -43,6 +46,8 @@ Referências mencionadas na conversa, a rever diretamente, testar e registrar ve
 - Concorrentes adjacentes: MetaSwarm, Orka, Agent Control Center.
 
 Hipóteses de problemas a investigar: entrega de mensagens a sessões ociosas, concorrência, conflitos de arquivos, recuperação após reinicialização, instalação invasiva, compatibilidade Windows, overhead de tokens, loops, falhas silenciosas, validação de conclusão e auditabilidade. Não afirmar que um concorrente ainda apresenta um problema sem verificar status, versão, correções e reproduzir quando possível. Não afirmar ineditismo sem evidências.
+
+Em 2026-12-21, após a busca inicial sem acesso ao relatório D02, Iago forneceu a cópia integral da investigação complementar de 16/12/2026. A [revisão documental](research/d02-review.md) registra o artefato recuperado, sua cobertura, restrições e lacunas. A cópia contém commits e referências nominais, mas não URLs; a rastreabilidade precisa ser completada em trabalho separado. Não houve nova pesquisa ou experimento, e a matriz permanece pendente de consolidação e aprovação.
 
 ## 5. Próximo passo — Gap Analysis
 
@@ -74,6 +79,8 @@ Registre decisões com estado, evidências, data e responsável. Revise requisit
 
 **Histórico da preparação.** Na Task 0.1.2, o [LICENSE](../LICENSE) foi preparado localmente para revisão. Na Task 0.1.3, o README recebeu a redação definitiva para a versão a integrar. Ao fim dessa revisão local, a publicação na `main` ainda dependia de autorização e integração do PR.
 
+**Estado observado em 2026-12-21.** A publicação foi integrada pelo [PR #12](https://github.com/iagokoch/AgentMesh/pull/12) em 2026-12-16, no commit `46b2853f1287ed90057a7a8b368ddd871ec408be`, e a issue #3 está encerrada. A pendência descrita acima é histórica.
+
 **Justificativa técnica para revisão.** Licença permissiva para uso e redistribuição, inclusive comercial, com concessão delimitada de patentes e regras de atribuição. MIT (permissiva e mais curta) e GPL (copyleft) são referências de comparação apresentadas para revisão. O processo anterior à escolha não documenta uma deliberação entre elas.
 
 **Evidência de integridade.** O [texto oficial da Apache Software Foundation](https://www.apache.org/licenses/LICENSE-2.0.txt) foi consultado em 16/12/2026. Na Task 0.1.2, o SHA-256 do arquivo local coincidiu com o de uma segunda obtenção via HTTPS. A Task 0.1.3 conferiu o arquivo local contra o valor esperado `CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30`. O apêndice permanece integral, com os campos de exemplo preservados.
@@ -87,6 +94,7 @@ Registre decisões com estado, evidências, data e responsável. Revise requisit
 - `README.md`: apresentação, status real, instalação quando existir.
 - `AGENTS.md`: instruções compartilhadas para agentes de código.
 - `docs/PROJECT_CONTEXT.md`: contexto atualizado (este arquivo).
+- `docs/product/`: direções de produto, prioridades desejadas e riscos; sem aprovação técnica implícita.
 - `docs/research/`: gap analysis e experimentos.
 - `docs/requirements/`: requisitos e critérios de aceite.
 - `docs/adr/`: decisões arquiteturais.
@@ -107,3 +115,5 @@ Quando houver código, documente contratos públicos relevantes, invariantes, de
 - 2026-12-16: proteção da `main` ativada e verificada no GitHub. Labels, milestones, Project, configurações de merge e controles de segurança registrados neste contexto.
 
 - 2026-12-16: onboarding técnico concluído na Task 0.0 e revisado favoravelmente pelo ChatGPT, conforme informado por Iago. A publicação do backlog foi retomada na Task 0.1.1 após resolver o acesso da CLI. As dez issues foram verificadas no milestone Discovery e no Project. Ver [devlog da fundação](devlog/2026-12-16-project-foundation.md) e [roadmap](ROADMAP.md).
+
+- 2026-12-21: consulta à API REST confirmou main em `46b2853`, PR #12 integrado, issues #2–#4 encerradas e #5–#11 abertas. Iago escolheu as direções registradas em `docs/product/` e autorizou sua preparação documental. Posteriormente informou revisão técnica independente favorável à estrutura documental e autorizou ajustes locais. Discovery permanece aberta; nenhuma arquitetura, requisito definitivo, implementação ou execução do plano D02 foi aprovada nesta etapa.
