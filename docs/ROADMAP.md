@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated: 2026-12-16. Dates and release scope not yet committed.
+Updated: 2026-12-21. Dates and release scope not yet committed.
 
 | Phase | Status | Exit criteria |
 |---|---|---|
@@ -30,5 +30,19 @@ Technical onboarding (Task 0.0) and publication of the [Discovery backlog](https
 | [#11](https://github.com/iagokoch/AgentMesh/issues/11) | Review and approve Discovery findings |
 
 The issues track dependencies and approvals. Licensing and contribution guidance prepare the project for external participation. Internal disposable experiments require an approved protocol and explicit authorization. No benchmark targets are approved yet.
+
+### Observed status and dependencies
+
+The GitHub REST inspection on 2026-12-21 confirmed that [PR #12](https://github.com/iagokoch/AgentMesh/pull/12) was merged, #2–#4 are closed, and #5–#11 remain open. This documentation does not change their states. Following an initially unsuccessful recovery, Iago supplied the complete D02 complementary report dated 2026-12-16. Its [documentary review](research/d02-review.md) assesses coverage and limitations. Source URLs are missing from the recovered copy; matrix consolidation and approval remain pending. Completing that work is a separate proposal whose execution has not been authorized.
+
+Preserve `#5 → #6 → #7 → #8 → #9`. Issue #10 depends on #5/#6/#8/#9. Issue #11 depends on #5/#6/#8/#9/#10. Issue #5 depends on #2, already closed. Protocol approval, environment preparation and experiment execution retain their separate authorization boundaries.
+
+### Desired product horizons
+
+The [product priorities](product/priorities.md) record the owner's desired first version, subsequent versions and long-term options. These horizons complement the phase table; they do not establish a release plan or bypass Discovery dependencies.
+
+The desired first version includes CLI/MCP integrations, durable communication, basic shared memory, configurable autonomy/workflows, Git/worktrees and basic execution evidence. Advanced Quality Gates, model fallback, API/local-model integrations and a more complete workflow engine are later directions. Basic configurable independent checks remain part of the initial evidence direction. Full definitions and limits are maintained in the product documents rather than duplicated here.
+
+Feasibility, scope and trade-offs must be reviewed through #10 and #11 before defining a committed delivery scope. Architecture, technical requirements and production implementation still require their own approvals. No phase exit criterion was satisfied merely by consolidating this product direction.
 
 Documentation, evidence maintenance, selected learning activities and factual devlog updates continue throughout the roadmap.
