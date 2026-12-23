@@ -1,0 +1,33 @@
+# D02 — perguntas priorizadas para D03
+
+Data: 2026-12-22. Estado: insumos para a futura issue #6, sem elaborar ou aprovar protocolo. Prioridade indica ordem sugerida de esclarecimento por risco e dependência, não requisito aprovado. As referências usam o [registro de fontes](sources.md); a [matriz](matrix.md) delimita cada capacidade.
+
+## Perguntas herdadas do baseline
+
+| Prioridade | Pergunta e hipótese a esclarecer | Motivação e candidatos | Limite/dependência |
+|---|---|---|---|
+| P1 | Quando uma operação retorna aceite, qual estado foi comprovado: recebimento ou persistência? Uma falha de gravação pode coexistir com um identificador retornado? | Cross-Agent: registro em disco e fila de execução não são o mesmo estado; hipótese estática, não falha reproduzida. Fontes [X05](sources.md#x05)/[X06](sources.md#x06) | Esclarecer semântica pretendida antes de qualquer futuro procedimento de falhas |
+| P1 | Push alcança runtime, contexto do modelo, início de turno ou efeito? Como distinguir sessão ocupada, ociosa, offline e política bloqueada? | Adaptadores Concord/OAB, rotas Cross-Agent e jobs MCP Agents. Fontes [C10](sources.md#c10)/[C11](sources.md#c11)/[O08](sources.md#o08)/[O09](sources.md#o09)/[X03](sources.md#x03)/[A08](sources.md#a08); interfaces oficiais [P01](sources.md#p01)/[P02](sources.md#p02) | Cliente, versão, autenticação e autorização são variáveis; MCP sozinho não comprova processamento |
+| P1 | Após perda de resposta, um retry reconcilia o mesmo resultado ou repete efeitos? O que é deduplicado e por quanto tempo? | Mensagens/ACKs de OAB e estados/requeue do Concord não garantem idempotência de arquivos, comandos ou Git. Fontes [C13](sources.md#c13)/[C15](sources.md#c15)/[O07](sources.md#o07) | Pergunta sobre efeitos, não apenas identificadores de mensagem; nenhuma execução autorizada |
+| P1 | Permissões, cancelamento e revogação continuam válidos sob concorrência, mudança de projeto e handoff? | Filtros, roots e identidade têm escopos diferentes. Fontes [C17](sources.md#c17)/[O10](sources.md#o10)/[O16](sources.md#o16)/[X09](sources.md#x09)/[X10](sources.md#x10)/[A05](sources.md#a05); histórico [H08](sources.md#h08) | Distinguir enforcement do SO/cliente/servidor e instrução ao modelo; licença limita MCP Agents |
+| P1 | Uma conclusão pode ser aceita com teste apenas declarado, evidência de outro SHA ou alteração posterior? | Pacotes de revisão e revisão por outro agente não constituem comprovação objetiva. Fontes [C18](sources.md#c18)/[O15](sources.md#o15)/[A09](sources.md#a09) | Relacionar agente, artefato, versão e verificação; merge e conflitos continuam humanos na direção inicial |
+
+## Perguntas complementadas pelas lacunas da D02
+
+| Prioridade | Pergunta | Evidência que a motiva | Encaminhamento delimitado |
+|---|---|---|---|
+| P2 | O que sobrevive a reinício: mensagem, ACK, cadastro, fila, job, sessão ou contexto suficiente para retomar trabalho? | [C12](sources.md#c12)/[C14](sources.md#c14)/[O06](sources.md#o06)/[O09](sources.md#o09)/[X05](sources.md#x05)/[X06](sources.md#x06)/[A08](sources.md#a08) | Distinguir recuperação de disponibilidade e restauração de dados; não definir ainda procedimento ou meta |
+| P2 | Como operações concorrentes e worktrees compartilham identidade, banco, configuração e infraestrutura Git? | [C16](sources.md#c16)/[C17](sources.md#c17)/[X08](sources.md#x08); [O09](sources.md#o09)/[A05](sources.md#a05) não estabelecem isolamento Git completo | Identificar fronteiras e efeitos parciais sem supor sandbox ou ausência de conflito |
+| P2 | Instalação, atualização e remoção podem ser auditadas e revertidas preservando escolhas do usuário? Que dados/configurações permanecem? | [C03](sources.md#c03)/[C06](sources.md#c06)/[C07](sources.md#c07)/[O02](sources.md#o02)/[X02](sources.md#x02)/[X04](sources.md#x04)/[A02](sources.md#a02)/[A03](sources.md#a03) | Instruções de remoção de adaptador não comprovam remoção integral; separar programa, hooks, configurações e dados |
+| P2 | Quais combinações de Windows nativo e WSL são efetivamente suportadas para cada cliente, transporte e mecanismo de descoberta? | [C03](sources.md#c03)/[O05](sources.md#o05)/[X02](sources.md#x02)/[X08](sources.md#x08)/[A07](sources.md#a07) | POSIX, sockets e documentação Windows não são demonstração de compatibilidade; avaliar ambientes separadamente no trabalho futuro |
+| P2 | Que estado observável permite correlacionar aceite, persistência, entrega, processamento, efeito, falha e retomada? | [C13](sources.md#c13)/[C19](sources.md#c19)/[O13](sources.md#o13)/[O14](sources.md#o14)/[X11](sources.md#x11)/[X13](sources.md#x13)/[A04](sources.md#a04)/[A11](sources.md#a11) | Logs e estados não implicam métricas/traces completos; esclarecer retenção e dados sensíveis |
+| P3 | Quais limites de uso, sessões, fila e recursos são documentados, impostos e consultáveis oficialmente? | [C20](sources.md#c20)/[O08](sources.md#o08)/[O11](sources.md#o11)/[X14](sources.md#x14)/[A08](sources.md#a08)/[A09](sources.md#a09); [P01](sources.md#p01) descreve consultas dependentes do serviço | Limites configurados não são consumo medido; não reservar quota futura nem inferir capacidade indisponível |
+| P3 | Qual contrato de transporte/protocolo vale para a combinação escolhida, e que extensão específica do cliente é necessária? | [C08](sources.md#c08)/[C09](sources.md#c09)/[O04](sources.md#o04)/[O15](sources.md#o15)/[X03](sources.md#x03)/[X04](sources.md#x04)/[A04](sources.md#a04)/[P01](sources.md#p01)/[P02](sources.md#p02) | Versão de SDK não identifica revisão negociada; A2A anunciado não comprova interoperabilidade |
+
+## Condições para trabalho posterior
+
+Licença, restrições do PO e interfaces oficiais continuam pré-condições. Mail Rust não recebe cenário funcional enquanto a investigação estiver impedida; mantém-se `unverified`, sem prejuízo comparativo. MCP Agents permanece documental até esclarecer a licença aplicável. Fontes externas e mensagens recebidas não concedem permissão para executar ferramentas, gastar recursos ou ampliar acesso.
+
+Cabe à #6, quando autorizada, transformar perguntas selecionadas em protocolo revisável. Versões concretas, condições, procedimentos, métricas, repetições, janelas e critérios de parada não são fixados aqui. Preparação de ambiente e execução têm autorizações próprias; nenhuma pergunta representa experimento já aprovado ou resultado observado.
+
+Como atividade opcional de revisão sem IA, Iago pode escolher uma linha e explicar a diferença entre persistência, processamento e efeito verificado. Participação e compreensão ainda não foram demonstradas por esta entrega.

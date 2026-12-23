@@ -1,6 +1,6 @@
 # AgentMesh — contexto compartilhado do projeto
 
-Atualizado em: 2026-12-21 | Responsável: Iago Koch | Estado: Discovery, sem implementação.
+Atualizado em: 2026-12-23 | Responsável: Iago Koch | Estado: Discovery, sem implementação.
 
 ## 1. Objetivo
 
@@ -47,7 +47,7 @@ Referências mencionadas na conversa, a rever diretamente, testar e registrar ve
 
 Hipóteses de problemas a investigar: entrega de mensagens a sessões ociosas, concorrência, conflitos de arquivos, recuperação após reinicialização, instalação invasiva, compatibilidade Windows, overhead de tokens, loops, falhas silenciosas, validação de conclusão e auditabilidade. Não afirmar que um concorrente ainda apresenta um problema sem verificar status, versão, correções e reproduzir quando possível. Não afirmar ineditismo sem evidências.
 
-Em 2026-12-21, após a busca inicial sem acesso ao relatório D02, Iago forneceu a cópia integral da investigação complementar de 16/12/2026. A [revisão documental](research/d02-review.md) registra o artefato recuperado, sua cobertura, restrições e lacunas. A cópia contém commits e referências nominais, mas não URLs; a rastreabilidade precisa ser completada em trabalho separado. Não houve nova pesquisa ou experimento, e a matriz permanece pendente de consolidação e aprovação.
+Em 2026-12-21, Iago forneceu a cópia integral da investigação complementar de 16/12/2026; sua [revisão documental](research/d02-review.md) permanece como registro histórico. Em 2026-12-22, após a integração do PR #13 em `3bd44c4`, Iago autorizou o plano separado de conclusão documental/estática da D02. A [consolidação](research/d02/README.md) reúne a matriz, o registro de fontes, as limitações e as perguntas para D03. Em 2026-12-23, Iago aceitou a entrega documental e os limites de licenciamento registrados. A publicação será submetida à revisão em PR. A issue #5 segue aberta, e a D03 permanece como próxima etapa.
 
 ## 5. Próximo passo — Gap Analysis
 
