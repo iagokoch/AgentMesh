@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated: 2026-12-21. Dates and release scope not yet committed.
+Updated: 2026-12-23. Dates and release scope not yet committed.
 
 | Phase | Status | Exit criteria |
 |---|---|---|
@@ -33,7 +33,7 @@ The issues track dependencies and approvals. Licensing and contribution guidance
 
 ### Observed status and dependencies
 
-The GitHub REST inspection on 2026-12-21 confirmed that [PR #12](https://github.com/iagokoch/AgentMesh/pull/12) was merged, #2–#4 are closed, and #5–#11 remain open. This documentation does not change their states. Following an initially unsuccessful recovery, Iago supplied the complete D02 complementary report dated 2026-12-16. Its [documentary review](research/d02-review.md) assesses coverage and limitations. Source URLs are missing from the recovered copy; matrix consolidation and approval remain pending. Completing that work is a separate proposal whose execution has not been authorized.
+The GitHub REST inspection on 2026-12-21 confirmed that [PR #12](https://github.com/iagokoch/AgentMesh/pull/12) was merged, #2–#4 are closed, and #5–#11 remain open. On 2026-12-22, [PR #13](https://github.com/iagokoch/AgentMesh/pull/13) was confirmed merged at `3bd44c4`, and #5 was confirmed open. The [historical D02 review](research/d02-review.md) remains unchanged. Iago authorized the separate documentary/static completion plan on 2026-12-22 and accepted the [documentary D02 delivery and its recorded licensing limits](research/d02/README.md) on 2026-12-23. The documents are being prepared for pull request review. Issue #5 remains open, and D03 remains the next step.
 
 Preserve `#5 → #6 → #7 → #8 → #9`. Issue #10 depends on #5/#6/#8/#9. Issue #11 depends on #5/#6/#8/#9/#10. Issue #5 depends on #2, already closed. Protocol approval, environment preparation and experiment execution retain their separate authorization boundaries.
 

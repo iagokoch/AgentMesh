@@ -10,7 +10,7 @@ See the canonical repositories in the [project context](../PROJECT_CONTEXT.md#4-
 
 ## D02 recovery and review status
 
-The [D02 review](d02-review.md), dated 2026-12-21, records recovery and full reading of the complementary report supplied by Iago after the initial search. It assesses sources, revisions, licensing, installation/transports and observability while preserving the original limits. The recovered text contains no source URLs; traceability and matrix consolidation remain incomplete. The report is not experimental evidence or an approved final matrix. Iago reported a favorable technical review of the separate completion plan, without authorizing its execution; issue #5 remains open.
+The [D02 review](d02-review.md), dated 2026-12-21, remains the historical record of the recovered report and its limitations. On 2026-12-22, Iago authorized the separate documentary/static completion plan. The [consolidated D02](d02/README.md) provides the matrix, source register, residual gaps, acceptance assessment and prioritized questions. On 2026-12-23, Iago accepted the documentary delivery and its recorded licensing limits. The documents are being prepared for pull request review. Issue #5 remains open.
 
 The [product directions](../product/README.md) provide questions and desired outcomes for research. They do not establish competitor gaps, measured results, approved requirements or authorization to run experiments.
 
